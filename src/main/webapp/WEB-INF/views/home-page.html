@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Cookie Test</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .box { border: 2px solid #3498db; padding: 20px; display: inline-block; border-radius: 10px; }
+        .btn { padding: 10px 20px; margin: 10px; cursor: pointer; text-decoration: none; color: white; border-radius: 5px; display: inline-block; }
+        .btn-set { background-color: #2ecc71; }
+        .btn-clear { background-color: #e74c3c; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1 th:text="${msg}">Thông báo</h1>
+    <hr>
+    <p>Dùng các nút dưới đây để giả lập kịch bản test:</p>
+
+    <a href="/set-cookie?name=Quy" class="btn btn-set">Gán Cookie (Tên: Quy)</a>
+
+    <a href="/clear-cookie" class="btn btn-clear">Xóa Cookie (Trở thành khách lạ)</a>
+</div>
+</body>
+</html>

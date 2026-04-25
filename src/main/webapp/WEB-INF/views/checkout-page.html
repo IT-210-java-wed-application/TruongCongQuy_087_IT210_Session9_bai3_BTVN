@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Thanh toán - RikkeiMall</title>
+  <style>
+    body { font-family: sans-serif; margin: 50px; line-height: 1.6; }
+    .container { max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+    .status { color: #2c3e50; font-weight: bold; font-size: 1.2em; }
+    .back-btn { display: inline-block; margin-top: 20px; color: blue; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Kết quả giỏ hàng</h2>
+  <p class="status" th:text="${message}"></p>
+
+  <ul th:if="${cartItems != null}">
+    <li th:each="item : ${cartItems}" th:text="'Mã sản phẩm: ' + ${item}"></li>
+  </ul>
+
+  <a th:href="@{/}"  class="back-btn">← Tiếp tục mua sắm</a>
+</div>
+</body>
+</html>

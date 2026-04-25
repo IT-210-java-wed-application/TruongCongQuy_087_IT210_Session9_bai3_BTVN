@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>RikkeiMall - Chế độ Giao diện</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .light-mode {
+      background-color: #ffffff;
+      color: #333333;
+    }
+
+    .dark-mode {
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+    }
+
+    .settings-panel {
+      padding: 40px;
+      border: 1px solid #888;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .btn {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .light-mode .btn {
+      background-color: #1a1a1a;
+      color: #ffffff;
+    }
+
+    .dark-mode .btn {
+      background-color: #ffffff;
+      color: #1a1a1a;
+    }
+  </style>
+</head>
+
+<body th:class="${currentTheme == 'dark' ? 'dark-mode' : 'light-mode'}">
+
+<div class="settings-panel">
+  <h1 th:text="${currentTheme == 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode'}">Giao diện</h1>
+
+  <p>Hệ thống sẽ nhớ lựa chọn này trong <b>30 ngày</b> nhờ HttpOnly Cookie.</p>
+
+  <form action="/change-theme" method="post">
+    <input type="hidden" name="theme" th:value="${currentTheme == 'light' ? 'dark' : 'light'}">
+
+    <button type="submit" class="btn">
+      <span th:text="${currentTheme == 'light' ? 'Bật Chế độ Ban đêm' : 'Bật Chế độ Ban ngày'}"></span>
+    </button>
+  </form>
+
+  <div style="margin-top: 25px; font-size: 0.8em; opacity: 0.7;">
+    Trình duyệt của bạn đang lưu: <code th:text="'theme=' + ${currentTheme}"></code>
+  </div>
+</div>
+
+</body>
+</html>
